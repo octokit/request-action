@@ -115,6 +115,21 @@ jobs:
 
 To use request body parameters, simply pass in an `input` matching the parameter name. See previous examples.
 
+To pass an object parameter (such as `inputs` when dispatching a workflow), use a YAML block scalar (`|`) so the value is parsed as an object:
+
+```yml
+- uses: octokit/request-action@v2.x
+  with:
+    route: POST /repos/{owner}/{repo}/actions/workflows/{workflow_id}/dispatches
+    owner: octokit
+    repo: request-action
+    workflow_id: ci.yml
+    ref: main
+    inputs: | # The | is significant!
+      pr-number: "${{ github.event.pull_request.number }}"
+      version: "${{ steps.get-version.outputs.version }}"
+```
+
 Due to how request parameters are processed, it may be necessary in some cases to first encode the value as either JSON or a block scalar:
 
 ```yml
